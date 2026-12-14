@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,34 +39,29 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 .check-row{display:flex;align-items:center;gap:8px;padding:6px;border-bottom:1px solid #eee}
 .check-row input{width:auto;margin:0}
 .report-card{border:1px solid #eee;border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
-.client-note{background:#e8f5e9;border:2px solid #1a9e4b;padding:12px;border-radius:12px;text-align:center;font-weight:800;margin-bottom:14px}
+.edit-box{background:#fff8e1;padding:12px;border-radius:10px;border:1px solid #f5b301;margin-top:8px}
 </style>
 </head>
 <body>
 
-<!-- ============ HOME PAGE = CLIENTS - NO LOGIN, NO PASSWORD ============ -->
 <div class="top-banner">
 <div class="lang-switch"><button id="btnEN" class="active" onclick="setLang('en')">EN</button><button id="btnSW" onclick="setLang('sw')">SW</button></div>
 <h1>MAKSPAN <span>REAL ESTATE AGENCY</span></h1>
 <p style="margin:4px 0">Meru, Kenya | info@makspaninvestment.co.ke</p>
 <div class="agency-num">📞 <span data-en="Agency:" data-sw="Ofisi:">Agency:</span> 0724150386</div>
-<a href="tel:0724150386" class="btn btn-green btn-small"><span data-en="Call Now" data-sw="Piga Simu Sasa">Call Now</span></a>
-<a href="https://wa.me/254724150386" target="_blank" class="btn btn-small" style="background:#25D366;color:#fff">💬 WhatsApp 0724150386</a>
 </div>
 
 <div class="container" id="homeSection">
-<div class="client-note">✅ FOR CLIENTS: Huhitaji Password! Huhitaji Login! Angalia nyumba hapa chini, Piga Simu au WhatsApp tu.<br><span style="font-weight:400;font-size:13px">For Clients: No Password Needed! No Login Needed! Just View Properties Below, Call or WhatsApp.</span></div>
-<div class="card"><h2 data-en="Properties For Clients" data-sw="Nyumba Kwa Wateja">Properties For Clients</h2><p>Agency: <b>0724150386</b> | Call or WhatsApp Direct - No Password, No Login</p><input id="searchClient" placeholder="Search by location..." oninput="renderAll()"></div><div id="clientProps"></div>
+<div class="card"><h2 data-en="Properties For Clients" data-sw="Nyumba Kwa Wateja">Properties For Clients</h2><p><span data-en="Agency:" data-sw="Ofisi:">Agency:</span> <b>0724150386</b></p><input id="searchClient" placeholder="Search by location..." oninput="renderAll()"></div><div id="clientProps"></div>
 </div>
 
 <div class="container" id="loginSection">
 <div class="card" style="text-align:center;max-width:600px;margin:14px auto;border:2px solid #0b2a4a">
-<p style="font-weight:900;margin:0;color:#d32f2f">🔒 FOR ADMIN & STAFF ONLY</p>
-<p style="font-size:13px;margin:4px 0;color:#555">Clients DO NOT login here. Clients DO NOT need password. This part is for Admin & Staff only.</p>
+<p style="font-weight:900;margin:0;color:#d32f2f" data-en="🔒 FOR ADMIN & STAFF ONLY" data-sw="🔒 KWA ADMIN NA STAFF TU">🔒 FOR ADMIN & STAFF ONLY</p>
 <div id="loginChoice"><p style="font-weight:700;margin:8px 0" data-en="Login To System:" data-sw="Ingia Kwenye Mfumo:">Login To System:</p>
 <div class="login-choice" style="max-width:420px;margin:12px auto">
-<button style="background:#0b2a4a;color:#fff" onclick="showLogin('admin')">🔐<br>ADMIN<br>LOGIN</button>
-<button style="background:#f5b301;color:#000" onclick="showLogin('staff')">👤<br>STAFF<br>LOGIN</button>
+<button style="background:#0b2a4a;color:#fff" onclick="showLogin('admin')">🔐<br>ADMIN<br><span data-en="LOGIN" data-sw="INGIA">LOGIN</span></button>
+<button style="background:#f5b301;color:#000" onclick="showLogin('staff')">👤<br><span data-en="STAFF" data-sw="MFANYAKAZI">STAFF</span><br><span data-en="LOGIN" data-sw="INGIA">LOGIN</span></button>
 </div></div>
 <div id="adminLoginForm" style="display:none;text-align:left;max-width:420px;margin:0 auto">
 <p><b>🔐 ADMIN LOGIN</b></p>
@@ -105,8 +100,14 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 <div class="card"><h3>➕ Add New Property</h3><input id="pTitle" placeholder="Property Title / Apartment Name"><input id="pPrice" placeholder="Price / Rent e.g. KSh 45,000 / month"><input id="pLoc" placeholder="Location"><input id="pImg" placeholder="Image URL (optional)"><textarea id="pDesc" placeholder="Property Details"></textarea><button class="btn btn-yellow" onclick="addProperty()">Add Property</button></div>
 
 <div class="card"><h3>👥 Staff Management - SELECT STAFF TO ENABLE / DISABLE PROPERTIES</h3><p><b>Admin selects which staff sees which property.</b> Not every staff sees every property.</p>
-<table><thead><tr><th>Staff Name / Phone</th><th>Can View?</th><th>Status</th><th>Action</th></tr></thead><tbody id="staffTable"></tbody></table>
-<div class="flex" style="margin-top:12px"><input id="newStaffName" placeholder="Staff Full Name" style="max-width:200px"><input id="newStaffPhone" placeholder="Staff Phone" style="max-width:200px"><div class="pass-wrap" style="max-width:200px;width:100%"><input id="newStaffPass" type="password" placeholder="Password"><span class="eye" style="font-size:18px" onclick="toggleEye('newStaffPass')">👁️</span></div><button class="btn btn-green" onclick="addStaff()">+ Add Staff</button></div>
+<table><thead><tr><th>Staff Name / Phone / Designation</th><th>Can View?</th><th>Status</th><th>Action</th></tr></thead><tbody id="staffTable"></tbody></table>
+<div class="flex" style="margin-top:12px">
+<input id="newStaffName" placeholder="Staff Full Name" style="max-width:200px">
+<input id="newStaffPhone" placeholder="Staff Phone" style="max-width:180px">
+<input id="newStaffDesignation" placeholder="Designation e.g. Caretaker, Agent, Inspector" style="max-width:220px">
+<div class="pass-wrap" style="max-width:180px;width:100%"><input id="newStaffPass" type="password" placeholder="Password"><span class="eye" style="font-size:18px" onclick="toggleEye('newStaffPass')">👁️</span></div>
+<button class="btn btn-green" onclick="addStaff()">+ Add Staff</button>
+</div>
 <div style="margin-top:16px;background:#f4f6f8;padding:14px;border-radius:12px"><h4>🎯 Select Staff To Enable / Disable Properties:</h4><select id="assignStaffSelect" onchange="renderAssign()"></select><div id="assignBox"></div></div>
 </div>
 
@@ -118,7 +119,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 </div>
 
 <div class="card admin-only"><h3>🔍 Property Inspection Report - ADMIN ONLY</h3>
-<p>From Excel - Sheet: Inspection - As it is.</p>
 <div style="background:#f4f6f8;padding:14px;border-radius:12px">
 <b>Unit ID:</b> KS-H1<br>
 <b>Property ID:</b> P05<br>
@@ -131,10 +131,15 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 </div>
 <table style="margin-top:12px"><thead><tr><th>Area / Item</th><th>Condition</th><th>Score</th><th>Notes</th></tr></thead><tbody id="excelInspectionTable"></tbody></table>
 <div style="margin-top:14px;background:#fff8e1;padding:12px;border-radius:10px">
-<h4>+ Add New Inspection - Same Excel Format</h4>
+<h4>+ Add New Inspection - Same Format + Add More Details</h4>
 <div class="flex"><input id="repUnit" placeholder="Unit ID e.g. KS-H1" style="max-width:150px"><select id="repPropertyAdmin" style="max-width:220px"></select><input id="repDateAdmin" type="date" style="max-width:160px"><input id="repInspectorAdmin" placeholder="Inspector Name" style="max-width:180px"><select id="repTypeAdmin" style="max-width:150px"><option>Move-in</option><option>Move-out</option><option>Routine</option></select></div>
 <div id="newInspectionChecklist"></div>
-<button class="btn btn-yellow" onclick="addReportAdmin()">+ Save Inspection Report</button>
+<div style="background:#fff;padding:12px;border-radius:10px;margin-top:10px;border:1px dashed #f5b301">
+<b>➕ Add More Inspection Details (Apart from listed ones):</b>
+<div class="flex"><input id="extraItemName" placeholder="New Item e.g. Parking, Gate, Water Tank" style="max-width:220px"><select id="extraItemCond" style="max-width:130px"><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select><input id="extraItemNote" placeholder="Notes for this extra item" style="max-width:220px"><button class="btn btn-green btn-small" onclick="addExtraItem()">+ Add This Detail</button></div>
+<div id="extraItemsList" style="margin-top:8px"></div>
+</div>
+<button class="btn btn-yellow" onclick="addReportAdmin()" style="margin-top:10px">+ Save Inspection Report</button>
 </div>
 <div id="adminReports" style="margin-top:14px"></div>
 </div>
@@ -156,7 +161,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 <script>
 let currentLang='en';
 function setLang(l){currentLang=l;document.getElementById('btnEN').className=l==='en'?'active':'';document.getElementById('btnSW').className=l==='sw'?'active':'';document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=l==='sw'?el.getAttribute('data-sw'):el.getAttribute('data-en');});}
-let properties=[];let staffList=[];let invoices=[];let reports=[];let currentStaffId=null;let isAdminLogged=false;
+let properties=[];let staffList=[];let invoices=[];let reports=[];let currentStaffId=null;let isAdminLogged=false;let extraItems=[];let editingReportId=null;
 const ADMIN_USER="makspan"; let ADMIN_PASS="1234";
 const EXCEL_INSPECTION_ITEMS=[
 ["Entry door & lock","Fair",0.5,"cracks observed on the entrance door glass"],
@@ -185,6 +190,9 @@ const EXCEL_INSPECTION_ITEMS=[
 ];
 function renderExcelInspection(){let h="";EXCEL_INSPECTION_ITEMS.forEach(r=>{h+=`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td>${r[3]}</td></tr>`;});let el=document.getElementById('excelInspectionTable');if(el) el.innerHTML=h;}
 function renderNewChecklist(){let h=`<table><thead><tr><th>Area / Item</th><th>Condition</th><th>Notes</th></tr></thead><tbody>`;EXCEL_INSPECTION_ITEMS.forEach((r,i)=>{h+=`<tr><td>${r[0]}</td><td><select id="newCond${i}"><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></td><td><input id="newNote${i}" placeholder="Notes"></td></tr>`;});h+=`</tbody></table>`;let el=document.getElementById('newInspectionChecklist');if(el) el.innerHTML=h;}
+function addExtraItem(){let n=document.getElementById('extraItemName').value.trim(),c=document.getElementById('extraItemCond').value,note=document.getElementById('extraItemNote').value.trim();if(!n) return alert("Enter new item name e.g. Parking");extraItems.push({name:n,cond:c,note:note});document.getElementById('extraItemName').value="";document.getElementById('extraItemNote').value="";renderExtraItems();}
+function renderExtraItems(){let h="";extraItems.forEach((e,i)=>{h+=`<div style="display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #eee"><span><b>${e.name}</b> - ${e.cond} - ${e.note}</span><button class="btn btn-red btn-small" onclick="removeExtraItem(${i})">Remove</button></div>`;});document.getElementById('extraItemsList').innerHTML=h||"<small>No extra details added yet.</small>";}
+function removeExtraItem(i){extraItems.splice(i,1);renderExtraItems();}
 function showLogin(type){document.getElementById('loginChoice').style.display='none';document.getElementById('adminLoginForm').style.display=type==='admin'?'block':'none';document.getElementById('staffLoginForm').style.display=type==='staff'?'block':'none';}
 function backToChoice(){document.getElementById('loginChoice').style.display='block';document.getElementById('adminLoginForm').style.display='none';document.getElementById('staffLoginForm').style.display='none';}
 function toggleEye(id){let p=document.getElementById(id);p.type=p.type==='password'?'text':'password';}
@@ -194,7 +202,7 @@ function doStaffLogin(){let phone=document.getElementById('staffPhone').value.tr
 function logout(){location.reload();}
 function showPage(p){if(p==='admin'&&!isAdminLogged) return alert("Admin only");document.getElementById('page-admin').style.display=p==='admin'?'block':'none';document.getElementById('page-staff').style.display=p==='staff'?'block':'none';document.getElementById('nav-admin').className=p==='admin'?'active':'';document.getElementById('nav-staff').className=p==='staff'?'active':'';document.getElementById('currentUserBadge').innerText=p==='admin'?'Logged in as: ADMIN':'Logged in as: STAFF';renderAll();}
 function renderAll(){
-renderExcelInspection();renderNewChecklist();
+renderExcelInspection();renderNewChecklist();renderExtraItems();
 document.getElementById('statProps').innerText=properties.length;
 document.getElementById('statStaff').innerText=staffList.length;
 document.getElementById('statOnline').innerText=staffList.filter(s=>s.online).length;
@@ -207,32 +215,31 @@ let monthly={}; invoices.filter(i=>i.status==='Paid').forEach(i=>{if(!monthly[i.
 let mHtml=""; if(Object.keys(monthly).length===0) mHtml=`<div class="empty">No paid invoices yet.</div>`; else Object.keys(monthly).sort().forEach(m=>{mHtml+=`<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #eee"><b>${m}</b><b>KSh ${monthly[m].toLocaleString()}</b></div>`;});
 document.getElementById('revMonthly').innerHTML=mHtml;
 let stHtml=""; if(staffList.length===0) stHtml=`<tr><td colspan="4"><div class="empty">No staff yet.</div></td></tr>`;
-staffList.forEach(s=>{stHtml+=`<tr><td><b>${s.name}</b><br><small>${s.phone}</small><br><small>Properties Enabled: ${(s.allowedProps||[]).length} / ${properties.length}</small></td><td><span class="switch ${s.canView?'on':''}" onclick="toggleView(${s.id})"></span> ${s.canView?'<b style="color:green">ALLOWED</b>':'<b style="color:red">BLOCKED</b>'}</td><td>${s.online?'<b style="color:green">● ONLINE</b>':'○ OFFLINE'}</td><td>${s.online?`<button class="btn btn-red btn-small" onclick="forceLogout(${s.id})">Force Logout</button>`:`<button class="btn btn-green btn-small" onclick="loginStaff(${s.id})">Login Staff</button>`} <button class="btn btn-small" onclick="viewAsStaff(${s.id})">View As Staff</button> <button class="btn btn-red btn-small" onclick="removeStaff(${s.id})">Remove</button></td></tr>`;});
+staffList.forEach(s=>{stHtml+=`<tr><td><b>${s.name}</b><br><small>${s.phone}</small><br><small>📌 Designation: <b>${s.designation||'Not set'}</b></small><br><small>Properties Enabled: ${(s.allowedProps||[]).length} / ${properties.length}</small></td><td><span class="switch ${s.canView?'on':''}" onclick="toggleView(${s.id})"></span> ${s.canView?'<b style="color:green">ALLOWED</b>':'<b style="color:red">BLOCKED</b>'}</td><td>${s.online?'<b style="color:green">● ONLINE</b>':'○ OFFLINE'}</td><td>${s.online?`<button class="btn btn-red btn-small" onclick="forceLogout(${s.id})">Force Logout</button>`:`<button class="btn btn-green btn-small" onclick="loginStaff(${s.id})">Login Staff</button>`} <button class="btn btn-small" onclick="viewAsStaff(${s.id})">View As Staff</button> <button class="btn btn-yellow btn-small" onclick="editStaff(${s.id})">Edit</button> <button class="btn btn-red btn-small" onclick="removeStaff(${s.id})">Remove</button></td></tr>`;});
 document.getElementById('staffTable').innerHTML=stHtml;
 let assignSel=document.getElementById('assignStaffSelect');
-assignSel.innerHTML=staffList.length===0?`<option>No staff yet</option>`:staffList.map(s=>`<option value="${s.id}">${s.name} - ${s.phone}</option>`).join('');
+assignSel.innerHTML=staffList.length===0?`<option>No staff yet</option>`:staffList.map(s=>`<option value="${s.id}">${s.name} - ${s.designation||''} - ${s.phone}</option>`).join('');
 renderAssign();
 document.getElementById('invProperty').innerHTML=properties.map(p=>`<option value="${p.title}">${p.title}</option>`).join('')||`<option>No properties</option>`;
 document.getElementById('repPropertyAdmin').innerHTML=properties.map(p=>`<option value="${p.title}">${p.title}</option>`).join('')||`<option>No properties</option>`;
 let invHtml=""; if(invoices.length===0) invHtml=`<tr><td colspan="6"><div class="empty">No invoices yet.</div></td></tr>`;
 invoices.forEach(inv=>{invHtml+=`<tr><td>${inv.tenant}</td><td>${inv.property}</td><td>KSh ${Number(inv.amount).toLocaleString()}</td><td>${inv.month}</td><td>${inv.status==='Paid'?'<b style="color:green">Paid</b>':'<b style="color:red">Unpaid</b>'}</td><td><button class="btn btn-small" onclick="toggleInvoice(${inv.id})">${inv.status==='Paid'?'Mark Unpaid':'Mark Paid'}</button> <button class="btn btn-red btn-small" onclick="deleteInvoice(${inv.id})">Delete</button></td></tr>`;});
 document.getElementById('invoiceTable').innerHTML=invHtml;
-let repHtml=""; if(reports.length===0) repHtml=`<div class="empty">No new inspection reports yet. Excel report above is the original.</div>`;
-reports.forEach(r=>{repHtml+=`<div class="report-card"><b>🏠 ${r.property} - Unit: ${r.unit||''}</b> | 📅 ${r.date} | 👤 Inspector: ${r.inspector}<br><b>Type:</b> ${r.type||''} | <b>Condition:</b> ${r.condition}<br><b>Notes:</b> ${r.notes}<br><button class="btn btn-red btn-small" style="margin-top:6px" onclick="deleteReport(${r.id})">Delete Report</button></div>`;});
+let repHtml=""; if(reports.length===0) repHtml=`<div class="empty">No new inspection reports yet.</div>`;
+reports.forEach(r=>{repHtml+=`<div class="report-card"><b>🏠 ${r.property} - Unit: ${r.unit||''}</b> | 📅 ${r.date} | 👤 Inspector: ${r.inspector}<br><b>Type:</b> ${r.type||''} | <b>Condition:</b> ${r.condition}<br><b>Notes:</b> ${r.notes}<br><div class="flex" style="margin-top:8px"><button class="btn btn-yellow btn-small" onclick="editReport(${r.id})">✏️ Edit Report</button><button class="btn btn-red btn-small" onclick="deleteReport(${r.id})">Delete Report</button></div><div id="editBox-${r.id}"></div></div>`;});
 document.getElementById('adminReports').innerHTML=repHtml;
-let sel=document.getElementById('staffSelector'); sel.innerHTML=staffList.map(s=>`<option value="${s.id}" ${s.id===currentStaffId?'selected':''}>${s.name} - ${s.phone}</option>`).join('');
 let cur=staffList.find(s=>s.id===currentStaffId);
-if(cur){document.getElementById('staffViewingAs').innerText=cur.name+" ("+cur.phone+") - "+(cur.online?"Online":"Offline");document.getElementById('staffPermissionNote').innerHTML=cur.canView?`<div style="color:green"><b>✅ This staff CAN view assigned properties.</b></div>`:`<div class="lock-box">🔒 ADMIN HAS BLOCKED THIS STAFF</div>`;}
+if(cur){document.getElementById('staffViewingAs').innerText=cur.name+" ("+cur.designation+" - "+cur.phone+") - "+(cur.online?"Online":"Offline");document.getElementById('staffPermissionNote').innerHTML=cur.canView?`<div style="color:green"><b>✅ This staff CAN view assigned properties.</b></div>`:`<div class="lock-box">🔒 ADMIN HAS BLOCKED THIS STAFF</div>`;}
 else{document.getElementById('staffViewingAs').innerText="No staff selected.";document.getElementById('staffPermissionNote').innerHTML="";}
 let apHtml=""; if(properties.length===0) apHtml=`<div class="empty">No properties yet.</div>`;
-properties.forEach(p=>{apHtml+=`<div class="property"><img src="${p.img}"><div style="flex:1"><b>${p.title}</b><br>${p.price} | ${p.loc}<br><small>${p.desc}</small><br><small>Visible to: ${staffList.filter(s=>(s.allowedProps||[]).includes(p.id)).map(s=>s.name).join(', ')||'No staff yet'}</small><br><button class="btn btn-red btn-small" style="margin-top:6px" onclick="deleteProperty(${p.id})">🗑 Delete Property</button></div></div>`;});
+properties.forEach(p=>{apHtml+=`<div class="property"><img src="${p.img}"><div style="flex:1"><b>${p.title}</b><br>${p.price} | ${p.loc}<br><small>${p.desc}</small><br><small>Visible to: ${staffList.filter(s=>(s.allowedProps||[]).includes(p.id)).map(s=>s.name+" ("+s.designation+")").join(', ')||'No staff yet'}</small><br><button class="btn btn-red btn-small" style="margin-top:6px" onclick="deleteProperty(${p.id})">🗑 Delete Property</button></div></div>`;});
 document.getElementById('adminProps').innerHTML=apHtml;
 let spHtml=""; let visibleProps=[];
 if(cur && cur.canView){ visibleProps=properties.filter(p=>(cur.allowedProps||[]).includes(p.id)); }
 if(!cur) spHtml=`<div class="empty">No staff selected.</div>`;
 else if(!cur.canView) spHtml=`<div class="lock-box">🔒 ADMIN HAS BLOCKED YOU</div>`;
 else if(visibleProps.length===0) spHtml=`<div class="empty">Admin has not ENABLED any property for you yet. Contact Admin: 0724150386</div>`;
-else visibleProps.forEach(p=>{spHtml+=`<div class="property"><img src="${p.img}"><div style="flex:1"><b>${p.title}</b><br>${p.price} | ${p.loc}<br><small>${p.desc}</small><br><a class="btn btn-green btn-small" href="tel:0724150386">📞 Call Agency</a></div></div>`;});
+else visibleProps.forEach(p=>{spHtml+=`<div class="property"><img src="${p.img}"><div style="flex:1"><b>${p.title}</b><br>${p.price} | ${p.loc}<br><small>${p.desc}</small></div></div>`;});
 document.getElementById('staffProps').innerHTML=spHtml;
 let staffRepSel=document.getElementById('repPropertyStaff');
 if(cur) staffRepSel.innerHTML=visibleProps.map(p=>`<option value="${p.title}">${p.title}</option>`).join('')||`<option>No assigned property</option>`;
@@ -245,24 +252,27 @@ let cpHtml=""; if(properties.length===0) cpHtml=`<div class="empty">No propertie
 properties.filter(p=>(p.title+p.loc).toLowerCase().includes(q)).forEach(p=>{cpHtml+=`<div class="property"><img src="${p.img}"><div style="flex:1"><b>${p.title}</b><br>${p.price} | ${p.loc}<br><small>${p.desc}</small><br><div class="flex" style="margin-top:8px"><a class="btn btn-green btn-small" href="tel:0724150386">📞 Call 0724150386</a><a class="btn btn-small" style="background:#25D366;color:#fff" href="https://wa.me/254724150386?text=Hello MAKSPAN, I am interested in ${encodeURIComponent(p.title)}" target="_blank">💬 WhatsApp</a></div></div></div>`;});
 document.getElementById('clientProps').innerHTML=cpHtml;
 }
-function renderAssign(){let sel=document.getElementById('assignStaffSelect'); if(!sel || !sel.value) {document.getElementById('assignBox').innerHTML=""; return;}let staffId=parseInt(sel.value); let s=staffList.find(x=>x.id===staffId); if(!s) return;let html=`<p>Select properties for <b>${s.name}</b> - Tick to ENABLE, Untick to DISABLE:</p>`;if(properties.length===0) html+=`<div class="empty">No properties yet.</div>`;properties.forEach(p=>{let checked=(s.allowedProps||[]).includes(p.id)?'checked':'';html+=`<label class="check-row"><input type="checkbox" ${checked} onchange="toggleStaffProperty(${s.id},${p.id},this.checked)"> <b>${p.title}</b> - ${p.loc} - ${p.price} <span style="margin-left:auto">${checked?'<b style="color:green">ENABLED ✅</b>':'<b style="color:red">DISABLED ❌</b>'}</span></label>`;});document.getElementById('assignBox').innerHTML=html;}
+function renderAssign(){let sel=document.getElementById('assignStaffSelect'); if(!sel || !sel.value) {document.getElementById('assignBox').innerHTML=""; return;}let staffId=parseInt(sel.value); let s=staffList.find(x=>x.id===staffId); if(!s) return;let html=`<p>Select properties for <b>${s.name} (${s.designation||''})</b> - Tick to ENABLE, Untick to DISABLE:</p>`;if(properties.length===0) html+=`<div class="empty">No properties yet.</div>`;properties.forEach(p=>{let checked=(s.allowedProps||[]).includes(p.id)?'checked':'';html+=`<label class="check-row"><input type="checkbox" ${checked} onchange="toggleStaffProperty(${s.id},${p.id},this.checked)"> <b>${p.title}</b> - ${p.loc} - ${p.price} <span style="margin-left:auto">${checked?'<b style="color:green">ENABLED ✅</b>':'<b style="color:red">DISABLED ❌</b>'}</span></label>`;});document.getElementById('assignBox').innerHTML=html;}
 function toggleStaffProperty(staffId,propId,checked){let s=staffList.find(x=>x.id===staffId); if(!s.allowedProps) s.allowedProps=[];if(checked){ if(!s.allowedProps.includes(propId)) s.allowedProps.push(propId); } else { s.allowedProps=s.allowedProps.filter(id=>id!==propId); }renderAll();}
 function toggleView(id){let s=staffList.find(x=>x.id===id);s.canView=!s.canView;alert(s.name+(s.canView?" is now ALLOWED":" is now BLOCKED"));renderAll();}
 function loginStaff(id){let s=staffList.find(x=>x.id===id);s.online=true;alert("Admin logged in "+s.name);renderAll();}
 function forceLogout(id){let s=staffList.find(x=>x.id===id);s.online=false;alert("Admin logged out "+s.name);renderAll();}
 function viewAsStaff(id){currentStaffId=id;showPage('staff');}
-function switchStaff(){currentStaffId=parseInt(document.getElementById('staffSelector').value);renderAll();}
-function addStaff(){let n=document.getElementById('newStaffName').value.trim(),ph=document.getElementById('newStaffPhone').value.trim(),pw=document.getElementById('newStaffPass').value.trim();if(!n||!ph||!pw) return alert("Enter Staff Name, Phone and Password");staffList.push({id:Date.now(),name:n,phone:ph,pass:pw,canView:true,online:false,allowedProps:[]});document.getElementById('newStaffName').value="";document.getElementById('newStaffPhone').value="";document.getElementById('newStaffPass').value="";alert("Staff Added: "+n+" - Now SELECT this staff below and ENABLE properties for them.");renderAll();}
+function addStaff(){let n=document.getElementById('newStaffName').value.trim(),ph=document.getElementById('newStaffPhone').value.trim(),des=document.getElementById('newStaffDesignation').value.trim(),pw=document.getElementById('newStaffPass').value.trim();if(!n||!ph||!pw) return alert("Enter Staff Name, Phone and Password");if(!des) des="Staff";staffList.push({id:Date.now(),name:n,phone:ph,designation:des,pass:pw,canView:true,online:false,allowedProps:[]});document.getElementById('newStaffName').value="";document.getElementById('newStaffPhone').value="";document.getElementById('newStaffDesignation').value="";document.getElementById('newStaffPass').value="";alert("Staff Added: "+n+" - "+des+" - Now SELECT this staff below and ENABLE properties for them.");renderAll();}
+function editStaff(id){let s=staffList.find(x=>x.id===id);let newName=prompt("Edit Staff Name:",s.name);if(newName===null) return;let newPhone=prompt("Edit Phone:",s.phone);if(newPhone===null) return;let newDes=prompt("Edit Designation (e.g. Caretaker, Agent, Inspector):",s.designation);if(newDes===null) return;let newPass=prompt("Edit Password:",s.pass);if(newPass===null) return;s.name=newName||s.name;s.phone=newPhone||s.phone;s.designation=newDes||s.designation;s.pass=newPass||s.pass;alert("Staff Updated: "+s.name+" - "+s.designation);renderAll();}
 function removeStaff(id){if(!confirm("Remove this staff?"))return;staffList=staffList.filter(s=>s.id!==id);if(currentStaffId===id)currentStaffId=staffList[0]?.id||null;renderAll();}
 function addProperty(){let t=document.getElementById('pTitle').value,pr=document.getElementById('pPrice').value,l=document.getElementById('pLoc').value,im=document.getElementById('pImg').value||"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400",d=document.getElementById('pDesc').value;if(!t||!pr) return alert("Enter Title and Price");properties.unshift({id:Date.now(),title:t,price:pr,loc:l,img:im,desc:d});alert("Property Added! Now ENABLE it for specific staff.");renderAll();}
 function deleteProperty(id){if(!confirm("Admin: Delete this property permanently?"))return;properties=properties.filter(p=>p.id!==id);invoices=invoices.filter(i=>i.propertyId!==id);staffList.forEach(s=>{s.allowedProps=(s.allowedProps||[]).filter(pid=>pid!==id)});renderAll();}
 function addInvoice(){let tenant=document.getElementById('invTenant').value.trim(),prop=document.getElementById('invProperty').value,amt=document.getElementById('invAmount').value,month=document.getElementById('invMonth').value,status=document.getElementById('invStatus').value;if(!tenant||!amt||!month) return alert("Enter Tenant, Amount and Month");let p=properties.find(x=>x.title===prop);invoices.unshift({id:Date.now(),tenant:tenant,property:prop,propertyId:p?p.id:null,amount:Number(amt),month:month,status:status});alert("Invoice Added - ADMIN ONLY");renderAll();}
 function toggleInvoice(id){let inv=invoices.find(x=>x.id===id);inv.status=inv.status==='Paid'?'Unpaid':'Paid';renderAll();}
 function deleteInvoice(id){if(!confirm("Delete this invoice?"))return;invoices=invoices.filter(x=>x.id!==id);renderAll();}
-function addReportAdmin(){let prop=document.getElementById('repPropertyAdmin').value,unit=document.getElementById('repUnit').value.trim(),date=document.getElementById('repDateAdmin').value||new Date().toISOString().slice(0,10),insp=document.getElementById('repInspectorAdmin').value.trim()||"Admin",type=document.getElementById('repTypeAdmin').value;let notes="";let score=0;let count=0;EXCEL_INSPECTION_ITEMS.forEach((r,i)=>{let c=document.getElementById('newCond'+i)?.value||"Good";let n=document.getElementById('newNote'+i)?.value||"";let s=c==="Good"?1:c==="Fair"?0.5:0;if(c!=="N/A"){score+=s;count++;}notes+=r[0]+": "+c+" - "+n+"; ";});let avg=count? (score/count).toFixed(4):0;reports.unshift({id:Date.now(),property:prop,unit:unit,date:date,condition:"Score "+avg,inspector:insp,type:type,notes:notes,staffId:0});alert("Inspection Report Added - Score: "+avg);renderAll();}
+function addReportAdmin(){let prop=document.getElementById('repPropertyAdmin').value,unit=document.getElementById('repUnit').value.trim(),date=document.getElementById('repDateAdmin').value||new Date().toISOString().slice(0,10),insp=document.getElementById('repInspectorAdmin').value.trim()||"Admin",type=document.getElementById('repTypeAdmin').value;let notes="";let score=0;let count=0;EXCEL_INSPECTION_ITEMS.forEach((r,i)=>{let c=document.getElementById('newCond'+i)?.value||"Good";let n=document.getElementById('newNote'+i)?.value||"";let s=c==="Good"?1:c==="Fair"?0.5:0;if(c!=="N/A"){score+=s;count++;}notes+=r[0]+": "+c+" - "+n+"; ";});extraItems.forEach(e=>{let s=e.cond==="Good"?1:e.cond==="Fair"?0.5:0;if(e.cond!=="N/A"){score+=s;count++;}notes+="EXTRA: "+e.name+": "+e.cond+" - "+e.note+"; ";});let avg=count? (score/count).toFixed(4):0;if(editingReportId){let r=reports.find(x=>x.id===editingReportId);if(r){r.property=prop;r.unit=unit;r.date=date;r.inspector=insp;r.type=type;r.condition="Score "+avg;r.notes=notes;alert("Report Updated - Score: "+avg);}editingReportId=null;}else{reports.unshift({id:Date.now(),property:prop,unit:unit,date:date,condition:"Score "+avg,inspector:insp,type:type,notes:notes,staffId:0});alert("Inspection Report Added - Score: "+avg);}extraItems=[];renderAll();}
+function editReport(id){let r=reports.find(x=>x.id===id);if(!r) return;let box=document.getElementById('editBox-'+id);box.innerHTML=`<div class="edit-box"><b>✏️ EDIT THIS REPORT</b><br><label>Property:</label><input id="editProp-${id}" value="${r.property}"><label>Unit ID:</label><input id="editUnit-${id}" value="${r.unit||''}"><label>Date:</label><input id="editDate-${id}" type="date" value="${r.date}"><label>Inspector:</label><input id="editInspector-${id}" value="${r.inspector}"><label>Condition / Score:</label><input id="editCond-${id}" value="${r.condition}"><label>Notes / Details:</label><textarea id="editNotes-${id}">${r.notes}</textarea><div class="flex"><button class="btn btn-green" onclick="saveEditedReport(${id})">💾 Save Changes</button><button class="btn" onclick="cancelEditReport(${id})" style="background:#eee;color:#000">Cancel</button></div></div>`;}
+function saveEditedReport(id){let r=reports.find(x=>x.id===id);r.property=document.getElementById('editProp-'+id).value;r.unit=document.getElementById('editUnit-'+id).value;r.date=document.getElementById('editDate-'+id).value;r.inspector=document.getElementById('editInspector-'+id).value;r.condition=document.getElementById('editCond-'+id).value;r.notes=document.getElementById('editNotes-'+id).value;alert("Report Updated!");renderAll();}
+function cancelEditReport(id){document.getElementById('editBox-'+id).innerHTML="";}
 function addReportStaff(){let cur=staffList.find(s=>s.id===currentStaffId);if(!cur) return alert("Login as staff first");let prop=document.getElementById('repPropertyStaff').value,unit=document.getElementById('repUnitStaff').value.trim(),date=document.getElementById('repDateStaff').value||new Date().toISOString().slice(0,10),cond=document.getElementById('repConditionStaff').value,notes=document.getElementById('repNotesStaff').value.trim();if(!prop||!notes) return alert("Select property and write inspection notes");reports.unshift({id:Date.now(),property:prop,unit:unit,date:date,condition:cond,inspector:cur.name,type:"Routine",notes:notes,staffId:cur.id});document.getElementById('repNotesStaff').value="";alert("Inspection Report Submitted to Admin");renderAll();}
 function deleteReport(id){if(!confirm("Delete this report?"))return;reports=reports.filter(r=>r.id!==id);renderAll();}
 renderAll();
 </script>
 </body>
-</html> 
+</html>
