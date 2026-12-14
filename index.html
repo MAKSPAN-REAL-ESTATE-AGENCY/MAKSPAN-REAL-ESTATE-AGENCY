@@ -40,6 +40,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 .check-row input{width:auto;margin:0}
 .report-card{border:1px solid #eee;border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
 .edit-box{background:#fff8e1;padding:12px;border-radius:10px;border:1px solid #f5b301;margin-top:8px}
+.room-row{background:#f9f9f9;border:1px solid #eee;border-radius:10px;padding:10px;margin-bottom:8px}
+.label{font-size:12px;font-weight:800;color:#555;margin-top:8px}
+.occ{padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}.occ-yes{background:#ffcdd2;color:#b71c1c}.occ-no{background:#c8e6c9;color:#1b5e20}
 </style>
 </head>
 <body>
@@ -57,26 +60,14 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 
 <div class="container" id="loginSection">
 <div class="card" style="text-align:center;max-width:600px;margin:14px auto;border:2px solid #0b2a4a">
-<p style="font-weight:900;margin:0;color:#d32f2f" data-en="🔒 FOR ADMIN & STAFF ONLY" data-sw="🔒 KWA ADMIN NA STAFF TU">🔒 FOR ADMIN & STAFF ONLY</p>
-<div id="loginChoice"><p style="font-weight:700;margin:8px 0" data-en="Login To System:" data-sw="Ingia Kwenye Mfumo:">Login To System:</p>
+<p style="font-weight:900;margin:0;color:#d32f2f">🔒 FOR ADMIN & STAFF ONLY</p>
+<div id="loginChoice"><p style="font-weight:700;margin:8px 0">Login To System:</p>
 <div class="login-choice" style="max-width:420px;margin:12px auto">
-<button style="background:#0b2a4a;color:#fff" onclick="showLogin('admin')">🔐<br>ADMIN<br><span data-en="LOGIN" data-sw="INGIA">LOGIN</span></button>
-<button style="background:#f5b301;color:#000" onclick="showLogin('staff')">👤<br><span data-en="STAFF" data-sw="MFANYAKAZI">STAFF</span><br><span data-en="LOGIN" data-sw="INGIA">LOGIN</span></button>
+<button style="background:#0b2a4a;color:#fff" onclick="showLogin('admin')">🔐<br>ADMIN<br>LOGIN</button>
+<button style="background:#f5b301;color:#000" onclick="showLogin('staff')">👤<br>STAFF<br>LOGIN</button>
 </div></div>
-<div id="adminLoginForm" style="display:none;text-align:left;max-width:420px;margin:0 auto">
-<p><b>🔐 ADMIN LOGIN</b></p>
-<input id="adminUser" placeholder="Username">
-<div class="pass-wrap"><input id="adminPass" type="password" placeholder="Password"><span class="eye" onclick="toggleEye('adminPass')">👁️</span></div>
-<button class="btn" style="width:100%;padding:12px" onclick="doAdminLogin()">LOGIN AS ADMIN</button>
-<button class="btn" style="width:100%;padding:10px;margin-top:8px;background:#eee;color:#000" onclick="backToChoice()">← Back</button>
-</div>
-<div id="staffLoginForm" style="display:none;text-align:left;max-width:420px;margin:0 auto">
-<p><b>👤 STAFF LOGIN</b></p>
-<input id="staffPhone" placeholder="Phone Number">
-<div class="pass-wrap"><input id="staffPass" type="password" placeholder="Password"><span class="eye" onclick="toggleEye('staffPass')">👁️</span></div>
-<button class="btn btn-yellow" style="width:100%;padding:12px" onclick="doStaffLogin()">LOGIN AS STAFF</button>
-<button class="btn" style="width:100%;padding:10px;margin-top:8px;background:#eee;color:#000" onclick="backToChoice()">← Back</button>
-</div>
+<div id="adminLoginForm" style="display:none;text-align:left;max-width:420px;margin:0 auto"><p><b>🔐 ADMIN LOGIN</b></p><input id="adminUser" placeholder="Username"><div class="pass-wrap"><input id="adminPass" type="password" placeholder="Password"><span class="eye" onclick="toggleEye('adminPass')">👁️</span></div><button class="btn" style="width:100%;padding:12px" onclick="doAdminLogin()">LOGIN AS ADMIN</button><button class="btn" style="width:100%;padding:10px;margin-top:8px;background:#eee;color:#000" onclick="backToChoice()">← Back</button></div>
+<div id="staffLoginForm" style="display:none;text-align:left;max-width:420px;margin:0 auto"><p><b>👤 STAFF LOGIN</b></p><input id="staffPhone" placeholder="Phone Number"><div class="pass-wrap"><input id="staffPass" type="password" placeholder="Password"><span class="eye" onclick="toggleEye('staffPass')">👁️</span></div><button class="btn btn-yellow" style="width:100%;padding:12px" onclick="doStaffLogin()">LOGIN AS STAFF</button><button class="btn" style="width:100%;padding:10px;margin-top:8px;background:#eee;color:#000" onclick="backToChoice()">← Back</button></div>
 </div>
 </div>
 
@@ -97,21 +88,51 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 <div class="card" style="background:#e8f5e9"><h3>📅 Total Revenue Collected Monthly - ADMIN ONLY</h3><div id="revMonthly"></div></div>
 </div>
 
-<div class="card"><h3>➕ Add New Property</h3><input id="pTitle" placeholder="Property Title / Apartment Name"><input id="pPrice" placeholder="Price / Rent e.g. KSh 45,000 / month"><input id="pLoc" placeholder="Location"><input id="pImg" placeholder="Image URL (optional)"><textarea id="pDesc" placeholder="Property Details"></textarea><button class="btn btn-yellow" onclick="addProperty()">Add Property</button></div>
+<!-- FULL PROPERTY DETAILS -->
+<div class="card"><h3>➕ Add New Property - FULL DETAILS</h3>
+<div class="label">* Property Owner</div>
+<div class="flex"><input id="pOwner" placeholder="Property Owner Name" style="max-width:300px"><input id="pOwnerContact" placeholder="Owner Contact" style="max-width:200px"></div>
+<div class="label">* Property Title / Apartment Name</div>
+<input id="pTitle" placeholder="e.g. KITHOKA SPRINGS APARTMENT">
+<div class="label">* Apartment Type / Category</div>
+<div class="flex"><select id="pCategory" style="max-width:250px"><option value="Rentals">Rentals</option><option value="Airbnb">Airbnb</option><option value="Rentals - Single Room">Rentals - Single Room</option><option value="Rentals - Bedsitter">Rentals - Bedsitter</option><option value="Rentals - 1 Bedroom">Rentals - 1 Bedroom</option><option value="Rentals - 2 Bedroom">Rentals - 2 Bedroom</option><option value="Rentals - 3 Bedroom">Rentals - 3 Bedroom</option><option value="Rentals - 5 Bedroom">Rentals - 5 Bedroom</option><option value="Rentals - Family Apartment">Rentals - Family Apartment</option><option value="Airbnb - Single Room">Airbnb - Single Room</option><option value="Airbnb - 1 Bedroom">Airbnb - 1 Bedroom</option><option value="Airbnb - 2 Bedroom">Airbnb - 2 Bedroom</option><option value="Airbnb - Executive">Airbnb - Executive</option><option value="Airbnb - Deluxe">Airbnb - Deluxe</option><option value="Airbnb - Family Room">Airbnb - Family Room</option></select><input id="pCustomCategory" placeholder="Add Other Category e.g. Hostel, Commercial" style="max-width:280px"><button class="btn btn-green btn-small" onclick="addCustomCategory()">+ Add Category</button></div>
+<div class="label">* Location</div><input id="pLoc" placeholder="Location e.g. Kithoka, Meru">
+<div class="label">General Price (Optional)</div><input id="pPrice" placeholder="e.g. KSh 45,000 / month OR KSh 3,500 / night">
+<div class="label">Image URL (optional)</div><input id="pImg" placeholder="Image URL">
+<div class="label">Property Details</div><textarea id="pDesc" placeholder="Property Details"></textarea>
 
-<div class="card"><h3>👥 Staff Management - SELECT STAFF TO ENABLE / DISABLE PROPERTIES</h3><p><b>Admin selects which staff sees which property.</b> Not every staff sees every property.</p>
-<table><thead><tr><th>Staff Name / Phone / Designation</th><th>Can View?</th><th>Status</th><th>Action</th></tr></thead><tbody id="staffTable"></tbody></table>
-<div class="flex" style="margin-top:12px">
-<input id="newStaffName" placeholder="Staff Full Name" style="max-width:200px">
-<input id="newStaffPhone" placeholder="Staff Phone" style="max-width:180px">
-<input id="newStaffDesignation" placeholder="Designation e.g. Caretaker, Agent, Inspector" style="max-width:220px">
-<div class="pass-wrap" style="max-width:180px;width:100%"><input id="newStaffPass" type="password" placeholder="Password"><span class="eye" style="font-size:18px" onclick="toggleEye('newStaffPass')">👁️</span></div>
-<button class="btn btn-green" onclick="addStaff()">+ Add Staff</button>
+<div style="background:#f4f6f8;padding:12px;border-radius:10px;margin-top:10px">
+<b>🏠 Rooms / Units - Add Rooms For This Property</b><br><small>Rentals: Price per Month + Tenant Name + Contact + Room Type | Airbnb: Price per Night + Client Name + Contact + Room Type + Length of Stay</small>
+<div class="flex" style="margin-top:8px">
+<input id="roomNumber" placeholder="Room No. e.g. A1 / H1" style="max-width:130px">
+<select id="roomType" style="max-width:170px"><option>Single Room</option><option>Bedsitter</option><option>1 Bedroom</option><option>2 Bedroom</option><option>3 Bedroom</option><option>5 Bedroom</option><option>Family Apartment</option><option>Executive</option><option>Deluxe</option><option>Family Room</option><option>Other</option></select>
+<input id="roomPrice" type="number" placeholder="Price KSh" style="max-width:130px">
+<select id="roomPriceType" style="max-width:130px"><option value="per month">per month</option><option value="per night">per night</option></select>
+<input id="roomTenant" placeholder="Tenant / Client Name" style="max-width:180px">
+<input id="roomTenantContact" placeholder="Tenant / Client Contact" style="max-width:180px">
+<input id="roomStay" placeholder="Length of Stay e.g. 6 months / 3 nights" style="max-width:180px">
+<select id="roomOccupied" style="max-width:130px"><option value="false">Vacant</option><option value="true">Occupied</option></select>
+<button class="btn btn-green btn-small" onclick="addRoomToNew()">+ Add Room</button>
 </div>
+<div id="newRoomsList" style="margin-top:10px"></div>
+</div>
+
+<div class="label">* Caretaker Of That Apartment (If Any)</div>
+<div class="flex"><input id="pCaretaker" placeholder="Caretaker Name" style="max-width:300px"><input id="pCaretakerContact" placeholder="Caretaker Contact" style="max-width:200px"></div>
+<div class="label">* Contract Agreement (Length To Manage The Property)</div>
+<div class="flex"><input id="pContractStart" type="date" style="max-width:200px"><input id="pContractEnd" type="date" style="max-width:200px"><input id="pContractNote" placeholder="Contract Note e.g. 2 Years" style="max-width:200px"></div>
+<div class="label">* Security Agency Managing The Property (If Any)</div>
+<div class="flex"><input id="pSecurityAgency" placeholder="Security Agency Name" style="max-width:300px"><input id="pSecurityOfficer" placeholder="Current Security Officer Name" style="max-width:250px"><input id="pSecurityContact" placeholder="Security Officer Contact" style="max-width:200px"></div>
+<button class="btn btn-yellow" onclick="addProperty()" style="margin-top:12px">Add Property</button>
+</div>
+
+<div class="card"><h3>👥 Staff Management</h3>
+<table><thead><tr><th>Staff Name / Phone / Designation</th><th>Can View?</th><th>Status</th><th>Action</th></tr></thead><tbody id="staffTable"></tbody></table>
+<div class="flex" style="margin-top:12px"><input id="newStaffName" placeholder="Staff Full Name" style="max-width:200px"><input id="newStaffPhone" placeholder="Staff Phone" style="max-width:180px"><input id="newStaffDesignation" placeholder="Designation e.g. Caretaker, Agent" style="max-width:220px"><div class="pass-wrap" style="max-width:180px;width:100%"><input id="newStaffPass" type="password" placeholder="Password"><span class="eye" onclick="toggleEye('newStaffPass')">👁️</span></div><button class="btn btn-green" onclick="addStaff()">+ Add Staff</button></div>
 <div style="margin-top:16px;background:#f4f6f8;padding:14px;border-radius:12px"><h4>🎯 Select Staff To Enable / Disable Properties:</h4><select id="assignStaffSelect" onchange="renderAssign()"></select><div id="assignBox"></div></div>
 </div>
 
-<div class="card"><h3>🏠 All Properties - Admin Can Delete Any Property</h3><div id="adminProps"></div></div>
+<div class="card"><h3>🏠 All Properties - Admin Can Edit Prices, Rooms, Tick Occupied / Vacant, Delete</h3><div id="adminProps"></div></div>
 
 <div class="card admin-only"><h3>🧾 Invoices - ADMIN ONLY</h3>
 <div class="flex"><input id="invTenant" placeholder="Tenant / Client Name" style="max-width:200px"><select id="invProperty" style="max-width:220px"></select><input id="invAmount" type="number" placeholder="Amount KSh" style="max-width:150px"><input id="invMonth" type="month" style="max-width:160px"><select id="invStatus" style="max-width:130px"><option value="Paid">Paid</option><option value="Unpaid">Unpaid</option></select><button class="btn btn-green" onclick="addInvoice()">+ Add Invoice</button></div>
@@ -119,41 +140,19 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 </div>
 
 <div class="card admin-only"><h3>🔍 Property Inspection Report - ADMIN ONLY</h3>
-<div style="background:#f4f6f8;padding:14px;border-radius:12px">
-<b>Unit ID:</b> KS-H1<br>
-<b>Property ID:</b> P05<br>
-<b>Property:</b> KITHOKA SPRINGS APARTMENT<br>
-<b>Inspector:</b> AMOS MWAKA<br>
-<b>Date:</b> 08 Dec 2026<br>
-<b>Inspection type:</b> Move-in<br>
-<b>Condition score (Good=1, Fair=0.5, Poor=0):</b> 0.90625<br>
-<b>Items rated Poor (need a work order):</b> 0
-</div>
+<div style="background:#f4f6f8;padding:14px;border-radius:12px"><b>Unit ID:</b> KS-H1<br><b>Property ID:</b> P05<br><b>Property:</b> KITHOKA SPRINGS APARTMENT<br><b>Inspector:</b> AMOS MWAKA<br><b>Date:</b> 08 Dec 2026<br><b>Inspection type:</b> Move-in<br><b>Condition score:</b> 0.90625<br><b>Items rated Poor:</b> 0</div>
 <table style="margin-top:12px"><thead><tr><th>Area / Item</th><th>Condition</th><th>Score</th><th>Notes</th></tr></thead><tbody id="excelInspectionTable"></tbody></table>
-<div style="margin-top:14px;background:#fff8e1;padding:12px;border-radius:10px">
-<h4>+ Add New Inspection - Same Format + Add More Details</h4>
-<div class="flex"><input id="repUnit" placeholder="Unit ID e.g. KS-H1" style="max-width:150px"><select id="repPropertyAdmin" style="max-width:220px"></select><input id="repDateAdmin" type="date" style="max-width:160px"><input id="repInspectorAdmin" placeholder="Inspector Name" style="max-width:180px"><select id="repTypeAdmin" style="max-width:150px"><option>Move-in</option><option>Move-out</option><option>Routine</option></select></div>
-<div id="newInspectionChecklist"></div>
-<div style="background:#fff;padding:12px;border-radius:10px;margin-top:10px;border:1px dashed #f5b301">
-<b>➕ Add More Inspection Details (Apart from listed ones):</b>
-<div class="flex"><input id="extraItemName" placeholder="New Item e.g. Parking, Gate, Water Tank" style="max-width:220px"><select id="extraItemCond" style="max-width:130px"><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select><input id="extraItemNote" placeholder="Notes for this extra item" style="max-width:220px"><button class="btn btn-green btn-small" onclick="addExtraItem()">+ Add This Detail</button></div>
-<div id="extraItemsList" style="margin-top:8px"></div>
-</div>
-<button class="btn btn-yellow" onclick="addReportAdmin()" style="margin-top:10px">+ Save Inspection Report</button>
-</div>
-<div id="adminReports" style="margin-top:14px"></div>
+<div style="margin-top:14px;background:#fff8e1;padding:12px;border-radius:10px"><h4>+ Add New Inspection</h4>
+<div class="flex"><input id="repUnit" placeholder="Unit ID" style="max-width:150px"><select id="repPropertyAdmin" style="max-width:220px"></select><input id="repDateAdmin" type="date" style="max-width:160px"><input id="repInspectorAdmin" placeholder="Inspector Name" style="max-width:180px"><select id="repTypeAdmin" style="max-width:150px"><option>Move-in</option><option>Move-out</option><option>Routine</option></select></div><div id="newInspectionChecklist"></div>
+<div style="background:#fff;padding:12px;border-radius:10px;margin-top:10px;border:1px dashed #f5b301"><b>➕ Add More Inspection Details:</b><div class="flex"><input id="extraItemName" placeholder="New Item e.g. Parking" style="max-width:220px"><select id="extraItemCond" style="max-width:130px"><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select><input id="extraItemNote" placeholder="Notes" style="max-width:220px"><button class="btn btn-green btn-small" onclick="addExtraItem()">+ Add This Detail</button></div><div id="extraItemsList" style="margin-top:8px"></div></div>
+<button class="btn btn-yellow" onclick="addReportAdmin()" style="margin-top:10px">+ Save Inspection Report</button></div><div id="adminReports" style="margin-top:14px"></div>
 </div>
 </div>
 
 <div id="page-staff" style="display:none">
-<div class="card"><h2>Staff View</h2><p>Viewing as: <b id="staffViewingAs">-</b></p><p id="staffPermissionNote"></p><p style="font-size:13px;color:#666">You only see properties Admin ENABLED for you.</p></div>
+<div class="card"><h2>Staff View</h2><p>Viewing as: <b id="staffViewingAs">-</b></p><p id="staffPermissionNote"></p></div>
 <div class="card"><h3>Properties Assigned To You</h3><div id="staffProps"></div></div>
-<div class="card"><h3>🔍 Add Property Inspection Report</h3><p>Fill report for a property assigned to you. Admin will see it.</p>
-<div class="flex"><input id="repUnitStaff" placeholder="Unit ID" style="max-width:150px"><select id="repPropertyStaff" style="max-width:220px"></select><input id="repDateStaff" type="date" style="max-width:160px"><select id="repConditionStaff" style="max-width:150px"><option>Good</option><option>Fair</option><option>Needs Repair</option><option>Urgent</option></select></div>
-<textarea id="repNotesStaff" placeholder="Inspection Notes - Condition, damages, what needs fixing..."></textarea>
-<button class="btn btn-yellow" onclick="addReportStaff()">+ Submit Inspection Report</button>
-<div id="staffReports" style="margin-top:14px"></div>
-</div>
+<div class="card"><h3>🔍 Add Property Inspection Report</h3><div class="flex"><input id="repUnitStaff" placeholder="Unit ID" style="max-width:150px"><select id="repPropertyStaff" style="max-width:220px"></select><input id="repDateStaff" type="date" style="max-width:160px"><select id="repConditionStaff" style="max-width:150px"><option>Good</option><option>Fair</option><option>Needs Repair</option><option>Urgent</option></select></div><textarea id="repNotesStaff" placeholder="Inspection Notes..."></textarea><button class="btn btn-yellow" onclick="addReportStaff()">+ Submit Inspection Report</button><div id="staffReports" style="margin-top:14px"></div></div>
 </div>
 
 </div></div>
@@ -161,48 +160,32 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 <script>
 let currentLang='en';
 function setLang(l){currentLang=l;document.getElementById('btnEN').className=l==='en'?'active':'';document.getElementById('btnSW').className=l==='sw'?'active':'';document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=l==='sw'?el.getAttribute('data-sw'):el.getAttribute('data-en');});}
-let properties=[];let staffList=[];let invoices=[];let reports=[];let currentStaffId=null;let isAdminLogged=false;let extraItems=[];let editingReportId=null;
+let properties=[];let staffList=[];let invoices=[];let reports=[];let currentStaffId=null;let isAdminLogged=false;let extraItems=[];let editingReportId=null;let newRooms=[];let customCategories=[];
 const ADMIN_USER="makspan"; let ADMIN_PASS="1234";
-const EXCEL_INSPECTION_ITEMS=[
-["Entry door & lock","Fair",0.5,"cracks observed on the entrance door glass"],
-["Smoke / CO detectors","N/A","","not installed"],
-["Walls & paint","Good",1,"They are clean and well painted."],
-["Flooring","Good",1,"in Good condition"],
-["Ceiling","Fair",0.5,"signs of water leakage observed in the dining area ceiling"],
-["Windows & screens","Good",1,"window handle is loose requiring repair"],
-["Blinds / window coverings","Good",1,"blinds and window coverings are in good condition"],
-["Kitchen sink & faucet","Fair",0.5,"low water pressure observed at the kitchen sink tap"],
-["Refrigerator","N/A","","not provided"],
-["Stove / oven","N/A","","not provided"],
-["Dishwasher","Good",1,""],
-["Microwave / range hood","N/A","","not provided"],
-["Bathroom sink & faucet","Good",1,"low water pressure observed at the bathroom hand wash basin tap."],
-["Toilet","Good",1,""],
-["Shower / tub","Good",1,""],
-["Exhaust fan","N/A","",""],
-["Water heater","Good",1,""],
-["Electrical outlets & switches","Good",1,""],
-["HVAC / thermostat","N/A","",""],
-["Closets & storage","Good",1,""],
-["Balcony / patio","Good",1,""],
-["Pest signs","N/A","",""],
-["Overall cleanliness","Good",1,"HUNGING LINES, DUST BIN -THESE ARE URGENTLY NEEDED"]
-];
-function renderExcelInspection(){let h="";EXCEL_INSPECTION_ITEMS.forEach(r=>{h+=`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td>${r[3]}</td></tr>`;});let el=document.getElementById('excelInspectionTable');if(el) el.innerHTML=h;}
-function renderNewChecklist(){let h=`<table><thead><tr><th>Area / Item</th><th>Condition</th><th>Notes</th></tr></thead><tbody>`;EXCEL_INSPECTION_ITEMS.forEach((r,i)=>{h+=`<tr><td>${r[0]}</td><td><select id="newCond${i}"><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></td><td><input id="newNote${i}" placeholder="Notes"></td></tr>`;});h+=`</tbody></table>`;let el=document.getElementById('newInspectionChecklist');if(el) el.innerHTML=h;}
-function addExtraItem(){let n=document.getElementById('extraItemName').value.trim(),c=document.getElementById('extraItemCond').value,note=document.getElementById('extraItemNote').value.trim();if(!n) return alert("Enter new item name e.g. Parking");extraItems.push({name:n,cond:c,note:note});document.getElementById('extraItemName').value="";document.getElementById('extraItemNote').value="";renderExtraItems();}
+const EXCEL_INSPECTION_ITEMS=[["Entry door & lock","Fair",0.5,"cracks observed on the entrance door glass"],["Smoke / CO detectors","N/A","","not installed"],["Walls & paint","Good",1,"They are clean and well painted."],["Flooring","Good",1,"in Good condition"],["Ceiling","Fair",0.5,"signs of water leakage observed in the dining area ceiling"],["Windows & screens","Good",1,"window handle is loose requiring repair"],["Blinds / window coverings","Good",1,"blinds and window coverings are in good condition"],["Kitchen sink & faucet","Fair",0.5,"low water pressure observed at the kitchen sink tap"],["Refrigerator","N/A","","not provided"],["Stove / oven","N/A","","not provided"],["Dishwasher","Good",1,""],["Microwave / range hood","N/A","","not provided"],["Bathroom sink & faucet","Good",1,"low water pressure observed at the bathroom hand wash basin tap."],["Toilet","Good",1,""],["Shower / tub","Good",1,""],["Exhaust fan","N/A","",""],["Water heater","Good",1,""],["Electrical outlets & switches","Good",1,""],["HVAC / thermostat","N/A","",""],["Closets & storage","Good",1,""],["Balcony / patio","Good",1,""],["Pest signs","N/A","",""],["Overall cleanliness","Good",1,"HUNGING LINES, DUST BIN -THESE ARE URGENTLY NEEDED"]];
+function renderExcelInspection(){let h="";EXCEL_INSPECTION_ITEMS.forEach(r=>{h+=`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td>${r[3]}</td></tr>`;});document.getElementById('excelInspectionTable').innerHTML=h;}
+function renderNewChecklist(){let h=`<table><thead><tr><th>Area / Item</th><th>Condition</th><th>Notes</th></tr></thead><tbody>`;EXCEL_INSPECTION_ITEMS.forEach((r,i)=>{h+=`<tr><td>${r[0]}</td><td><select id="newCond${i}"><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></td><td><input id="newNote${i}" placeholder="Notes"></td></tr>`;});h+=`</tbody></table>`;document.getElementById('newInspectionChecklist').innerHTML=h;}
+function addCustomCategory(){let v=document.getElementById('pCustomCategory').value.trim();if(!v) return alert("Type new category first");let sel=document.getElementById('pCategory');let opt=document.createElement('option');opt.value=v;opt.text=v;sel.appendChild(opt);sel.value=v;document.getElementById('pCustomCategory').value="";alert("Category Added: "+v);}
+function addRoomToNew(){let num=document.getElementById('roomNumber').value.trim(),type=document.getElementById('roomType').value,price=document.getElementById('roomPrice').value,ptype=document.getElementById('roomPriceType').value,tenant=document.getElementById('roomTenant').value.trim(),contact=document.getElementById('roomTenantContact').value.trim(),stay=document.getElementById('roomStay').value.trim(),occ=document.getElementById('roomOccupied').value==='true';if(!num||!price) return alert("Enter Room Number and Price");newRooms.push({id:Date.now(),number:num,type:type,price:Number(price),priceType:ptype,tenant:tenant,contact:contact,stay:stay,occupied:occ});document.getElementById('roomNumber').value="";document.getElementById('roomPrice').value="";document.getElementById('roomTenant').value="";document.getElementById('roomTenantContact').value="";document.getElementById('roomStay').value="";renderNewRooms();}
+function renderNewRooms(){let h="";newRooms.forEach((r,i)=>{h+=`<div class="room-row"><b>Room ${r.number}</b> - ${r.type} - KSh ${r.price.toLocaleString()} ${r.priceType} - <span class="occ ${r.occupied?'occ-yes':'occ-no'}">${r.occupied?'OCCUPIED':'VACANT'}</span><br><small>Tenant/Client: ${r.tenant||'-'} | Contact: ${r.contact||'-'} | Stay: ${r.stay||'-'}</small> <button class="btn btn-red btn-small" onclick="removeNewRoom(${i})">Remove</button></div>`;});document.getElementById('newRoomsList').innerHTML=h||"<small>No rooms added yet.</small>";}
+function removeNewRoom(i){newRooms.splice(i,1);renderNewRooms();}
+function addExtraItem(){let n=document.getElementById('extraItemName').value.trim(),c=document.getElementById('extraItemCond').value,note=document.getElementById('extraItemNote').value.trim();if(!n) return alert("Enter new item name");extraItems.push({name:n,cond:c,note:note});document.getElementById('extraItemName').value="";document.getElementById('extraItemNote').value="";renderExtraItems();}
 function renderExtraItems(){let h="";extraItems.forEach((e,i)=>{h+=`<div style="display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #eee"><span><b>${e.name}</b> - ${e.cond} - ${e.note}</span><button class="btn btn-red btn-small" onclick="removeExtraItem(${i})">Remove</button></div>`;});document.getElementById('extraItemsList').innerHTML=h||"<small>No extra details added yet.</small>";}
 function removeExtraItem(i){extraItems.splice(i,1);renderExtraItems();}
 function showLogin(type){document.getElementById('loginChoice').style.display='none';document.getElementById('adminLoginForm').style.display=type==='admin'?'block':'none';document.getElementById('staffLoginForm').style.display=type==='staff'?'block':'none';}
 function backToChoice(){document.getElementById('loginChoice').style.display='block';document.getElementById('adminLoginForm').style.display='none';document.getElementById('staffLoginForm').style.display='none';}
 function toggleEye(id){let p=document.getElementById(id);p.type=p.type==='password'?'text':'password';}
 function showHome(){location.reload();}
-function doAdminLogin(){let user=document.getElementById('adminUser').value.trim().toLowerCase();let pass=document.getElementById('adminPass').value.trim();if(user===ADMIN_USER && pass===ADMIN_PASS){isAdminLogged=true;document.getElementById('loginSection').style.display='none';document.getElementById('homeSection').style.display='none';document.getElementById('mainApp').style.display='block';showPage('admin');}else alert("Wrong login details.");}
-function doStaffLogin(){let phone=document.getElementById('staffPhone').value.trim();let pass=document.getElementById('staffPass').value.trim();let s=staffList.find(x=>x.phone===phone && x.pass===pass);if(!s) return alert("Wrong login details. Contact Admin.");s.online=true;currentStaffId=s.id;isAdminLogged=false;document.getElementById('loginSection').style.display='none';document.getElementById('homeSection').style.display='none';document.getElementById('mainApp').style.display='block';document.getElementById('nav-admin').style.display='none';showPage('staff');}
+function doAdminLogin(){let u=document.getElementById('adminUser').value.trim().toLowerCase(),p=document.getElementById('adminPass').value.trim();if(u===ADMIN_USER&&p===ADMIN_PASS){isAdminLogged=true;document.getElementById('loginSection').style.display='none';document.getElementById('homeSection').style.display='none';document.getElementById('mainApp').style.display='block';showPage('admin');}else alert("Wrong login details.");}
+function doStaffLogin(){let ph=document.getElementById('staffPhone').value.trim(),pw=document.getElementById('staffPass').value.trim();let s=staffList.find(x=>x.phone===ph&&x.pass===pw);if(!s) return alert("Wrong login details. Contact Admin.");s.online=true;currentStaffId=s.id;isAdminLogged=false;document.getElementById('loginSection').style.display='none';document.getElementById('homeSection').style.display='none';document.getElementById('mainApp').style.display='block';document.getElementById('nav-admin').style.display='none';showPage('staff');}
 function logout(){location.reload();}
 function showPage(p){if(p==='admin'&&!isAdminLogged) return alert("Admin only");document.getElementById('page-admin').style.display=p==='admin'?'block':'none';document.getElementById('page-staff').style.display=p==='staff'?'block':'none';document.getElementById('nav-admin').className=p==='admin'?'active':'';document.getElementById('nav-staff').className=p==='staff'?'active':'';document.getElementById('currentUserBadge').innerText=p==='admin'?'Logged in as: ADMIN':'Logged in as: STAFF';renderAll();}
+function formatPropertyFull(p){
+let roomsHtml="";(p.rooms||[]).forEach(r=>{roomsHtml+=`<div class="room-row"><b>Room ${r.number}</b> - ${r.type} - <b>KSh ${Number(r.price).toLocaleString()} ${r.priceType}</b> - <span class="occ ${r.occupied?'occ-yes':'occ-no'}">${r.occupied?'OCCUPIED':'VACANT'}</span><br><small>Tenant/Client: ${r.tenant||'-'} | Contact: ${r.contact||'-'} | Stay: ${r.stay||'-'}</small></div>`;});
+return `<div style="font-size:13px;line-height:1.6"><b>👤 Owner:</b> ${p.owner||'-'} (${p.ownerContact||'-'})<br><b>🏠 Category:</b> ${p.category||'-'}<br><b>📍 Location:</b> ${p.loc||'-'}<br><b>💰 Price:</b> ${p.price||'-'}<br><b>📝 Details:</b> ${p.desc||'-'}<br><b>👨‍🌾 Caretaker:</b> ${p.caretaker||'-'} (${p.caretakerContact||'-'})<br><b>📄 Contract:</b> ${p.contractStart||'-'} to ${p.contractEnd||'-'} ${p.contractNote? '('+p.contractNote+')':''}<br><b>🛡️ Security:</b> ${p.securityAgency||'-'} | Officer: ${p.securityOfficer||'-'} (${p.securityContact||'-'})<br><b>🏠 Rooms (${(p.rooms||[]).length}) - Occupied: ${(p.rooms||[]).filter(r=>r.occupied).length} / Vacant: ${(p.rooms||[]).filter(r=>!r.occupied).length}</b>${roomsHtml||'<div><small>No rooms added yet.</small></div>'}</div>`;
+}
 function renderAll(){
-renderExcelInspection();renderNewChecklist();renderExtraItems();
+renderExcelInspection();renderNewChecklist();renderExtraItems();renderNewRooms();
 document.getElementById('statProps').innerText=properties.length;
 document.getElementById('statStaff').innerText=staffList.length;
 document.getElementById('statOnline').innerText=staffList.filter(s=>s.online).length;
@@ -217,9 +200,7 @@ document.getElementById('revMonthly').innerHTML=mHtml;
 let stHtml=""; if(staffList.length===0) stHtml=`<tr><td colspan="4"><div class="empty">No staff yet.</div></td></tr>`;
 staffList.forEach(s=>{stHtml+=`<tr><td><b>${s.name}</b><br><small>${s.phone}</small><br><small>📌 Designation: <b>${s.designation||'Not set'}</b></small><br><small>Properties Enabled: ${(s.allowedProps||[]).length} / ${properties.length}</small></td><td><span class="switch ${s.canView?'on':''}" onclick="toggleView(${s.id})"></span> ${s.canView?'<b style="color:green">ALLOWED</b>':'<b style="color:red">BLOCKED</b>'}</td><td>${s.online?'<b style="color:green">● ONLINE</b>':'○ OFFLINE'}</td><td>${s.online?`<button class="btn btn-red btn-small" onclick="forceLogout(${s.id})">Force Logout</button>`:`<button class="btn btn-green btn-small" onclick="loginStaff(${s.id})">Login Staff</button>`} <button class="btn btn-small" onclick="viewAsStaff(${s.id})">View As Staff</button> <button class="btn btn-yellow btn-small" onclick="editStaff(${s.id})">Edit</button> <button class="btn btn-red btn-small" onclick="removeStaff(${s.id})">Remove</button></td></tr>`;});
 document.getElementById('staffTable').innerHTML=stHtml;
-let assignSel=document.getElementById('assignStaffSelect');
-assignSel.innerHTML=staffList.length===0?`<option>No staff yet</option>`:staffList.map(s=>`<option value="${s.id}">${s.name} - ${s.designation||''} - ${s.phone}</option>`).join('');
-renderAssign();
+let assignSel=document.getElementById('assignStaffSelect'); assignSel.innerHTML=staffList.length===0?`<option>No staff yet</option>`:staffList.map(s=>`<option value="${s.id}">${s.name} - ${s.designation||''} - ${s.phone}</option>`).join(''); renderAssign();
 document.getElementById('invProperty').innerHTML=properties.map(p=>`<option value="${p.title}">${p.title}</option>`).join('')||`<option>No properties</option>`;
 document.getElementById('repPropertyAdmin').innerHTML=properties.map(p=>`<option value="${p.title}">${p.title}</option>`).join('')||`<option>No properties</option>`;
 let invHtml=""; if(invoices.length===0) invHtml=`<tr><td colspan="6"><div class="empty">No invoices yet.</div></td></tr>`;
@@ -231,46 +212,48 @@ document.getElementById('adminReports').innerHTML=repHtml;
 let cur=staffList.find(s=>s.id===currentStaffId);
 if(cur){document.getElementById('staffViewingAs').innerText=cur.name+" ("+cur.designation+" - "+cur.phone+") - "+(cur.online?"Online":"Offline");document.getElementById('staffPermissionNote').innerHTML=cur.canView?`<div style="color:green"><b>✅ This staff CAN view assigned properties.</b></div>`:`<div class="lock-box">🔒 ADMIN HAS BLOCKED THIS STAFF</div>`;}
 else{document.getElementById('staffViewingAs').innerText="No staff selected.";document.getElementById('staffPermissionNote').innerHTML="";}
+// ADMIN PROPERTIES - FULL DETAILS + EDIT PRICE + TICK OCCUPIED + ADD ROOM
 let apHtml=""; if(properties.length===0) apHtml=`<div class="empty">No properties yet.</div>`;
-properties.forEach(p=>{apHtml+=`<div class="property"><img src="${p.img}"><div style="flex:1"><b>${p.title}</b><br>${p.price} | ${p.loc}<br><small>${p.desc}</small><br><small>Visible to: ${staffList.filter(s=>(s.allowedProps||[]).includes(p.id)).map(s=>s.name+" ("+s.designation+")").join(', ')||'No staff yet'}</small><br><button class="btn btn-red btn-small" style="margin-top:6px" onclick="deleteProperty(${p.id})">🗑 Delete Property</button></div></div>`;});
+properties.forEach(p=>{apHtml+=`<div class="property"><img src="${p.img}"><div style="flex:1"><b>${p.title}</b><br>${formatPropertyFull(p)}<br><small>Visible to: ${staffList.filter(s=>(s.allowedProps||[]).includes(p.id)).map(s=>s.name).join(', ')||'No staff yet'}</small><br><div class="flex" style="margin-top:8px"><button class="btn btn-yellow btn-small" onclick="editProperty(${p.id})">✏️ Edit Property / Price</button><button class="btn btn-green btn-small" onclick="addRoomToExisting(${p.id})">+ Add Room</button><button class="btn btn-red btn-small" onclick="deleteProperty(${p.id})">🗑 Delete Property</button></div><div id="propEdit-${p.id}"></div><div id="propRooms-${p.id}" style="margin-top:8px"></div></div></div>`;});
 document.getElementById('adminProps').innerHTML=apHtml;
-let spHtml=""; let visibleProps=[];
-if(cur && cur.canView){ visibleProps=properties.filter(p=>(cur.allowedProps||[]).includes(p.id)); }
+// STAFF PROPS - show full but no edit price, no tenant contact private? Staff sees rooms + caretaker + security
+let spHtml=""; let visibleProps=[]; if(cur && cur.canView){ visibleProps=properties.filter(p=>(cur.allowedProps||[]).includes(p.id)); }
 if(!cur) spHtml=`<div class="empty">No staff selected.</div>`;
 else if(!cur.canView) spHtml=`<div class="lock-box">🔒 ADMIN HAS BLOCKED YOU</div>`;
-else if(visibleProps.length===0) spHtml=`<div class="empty">Admin has not ENABLED any property for you yet. Contact Admin: 0724150386</div>`;
-else visibleProps.forEach(p=>{spHtml+=`<div class="property"><img src="${p.img}"><div style="flex:1"><b>${p.title}</b><br>${p.price} | ${p.loc}<br><small>${p.desc}</small></div></div>`;});
+else if(visibleProps.length===0) spHtml=`<div class="empty">Admin has not ENABLED any property for you yet.</div>`;
+else visibleProps.forEach(p=>{spHtml+=`<div class="property"><img src="${p.img}"><div style="flex:1"><b>${p.title}</b><br>${formatPropertyFull(p)}</div></div>`;});
 document.getElementById('staffProps').innerHTML=spHtml;
-let staffRepSel=document.getElementById('repPropertyStaff');
-if(cur) staffRepSel.innerHTML=visibleProps.map(p=>`<option value="${p.title}">${p.title}</option>`).join('')||`<option>No assigned property</option>`;
-let staffRepHtml=""; let myReports=cur?reports.filter(r=>r.staffId===cur.id):[];
-if(myReports.length===0) staffRepHtml=`<div class="empty">You have not submitted any inspection report yet.</div>`;
-else myReports.forEach(r=>{staffRepHtml+=`<div class="report-card"><b>${r.property} - ${r.unit||''}</b> | ${r.date} | Condition: ${r.condition}<br>${r.notes}</div>`;});
-document.getElementById('staffReports').innerHTML=staffRepHtml;
+let staffRepSel=document.getElementById('repPropertyStaff'); if(cur) staffRepSel.innerHTML=visibleProps.map(p=>`<option value="${p.title}">${p.title}</option>`).join('')||`<option>No assigned property</option>`;
+let staffRepHtml=""; let myReports=cur?reports.filter(r=>r.staffId===cur.id):[]; if(myReports.length===0) staffRepHtml=`<div class="empty">You have not submitted any inspection report yet.</div>`; else myReports.forEach(r=>{staffRepHtml+=`<div class="report-card"><b>${r.property} - ${r.unit||''}</b> | ${r.date} | Condition: ${r.condition}<br>${r.notes}</div>`;}); document.getElementById('staffReports').innerHTML=staffRepHtml;
 let q=(document.getElementById('searchClient')?.value||"").toLowerCase();
 let cpHtml=""; if(properties.length===0) cpHtml=`<div class="empty">No properties available at the moment. Call <b>0724150386</b> for latest listings.</div>`;
-properties.filter(p=>(p.title+p.loc).toLowerCase().includes(q)).forEach(p=>{cpHtml+=`<div class="property"><img src="${p.img}"><div style="flex:1"><b>${p.title}</b><br>${p.price} | ${p.loc}<br><small>${p.desc}</small><br><div class="flex" style="margin-top:8px"><a class="btn btn-green btn-small" href="tel:0724150386">📞 Call 0724150386</a><a class="btn btn-small" style="background:#25D366;color:#fff" href="https://wa.me/254724150386?text=Hello MAKSPAN, I am interested in ${encodeURIComponent(p.title)}" target="_blank">💬 WhatsApp</a></div></div></div>`;});
+properties.filter(p=>(p.title+p.loc+p.category).toLowerCase().includes(q)).forEach(p=>{let vacant=(p.rooms||[]).filter(r=>!r.occupied);let vacText=(p.rooms||[]).length? `<br><small>✅ Vacant Rooms: ${vacant.length} / ${(p.rooms||[]).length} - ${vacant.map(r=>r.number+' ('+r.type+' - KSh '+Number(r.price).toLocaleString()+' '+r.priceType+')').join(', ')||'All Occupied'}</small>`:`<br><small>${p.price||''} | ${p.loc}</small>`;cpHtml+=`<div class="property"><img src="${p.img}"><div style="flex:1"><b>${p.title}</b><br><small>${p.category} | ${p.loc}</small>${vacText}<br><small>${p.desc||''}</small><br><div class="flex" style="margin-top:8px"><a class="btn btn-green btn-small" href="tel:0724150386">📞 Call 0724150386</a><a class="btn btn-small" style="background:#25D366;color:#fff" href="https://wa.me/254724150386?text=Hello MAKSPAN, I am interested in ${encodeURIComponent(p.title)}" target="_blank">💬 WhatsApp</a></div></div></div>`;});
 document.getElementById('clientProps').innerHTML=cpHtml;
 }
-function renderAssign(){let sel=document.getElementById('assignStaffSelect'); if(!sel || !sel.value) {document.getElementById('assignBox').innerHTML=""; return;}let staffId=parseInt(sel.value); let s=staffList.find(x=>x.id===staffId); if(!s) return;let html=`<p>Select properties for <b>${s.name} (${s.designation||''})</b> - Tick to ENABLE, Untick to DISABLE:</p>`;if(properties.length===0) html+=`<div class="empty">No properties yet.</div>`;properties.forEach(p=>{let checked=(s.allowedProps||[]).includes(p.id)?'checked':'';html+=`<label class="check-row"><input type="checkbox" ${checked} onchange="toggleStaffProperty(${s.id},${p.id},this.checked)"> <b>${p.title}</b> - ${p.loc} - ${p.price} <span style="margin-left:auto">${checked?'<b style="color:green">ENABLED ✅</b>':'<b style="color:red">DISABLED ❌</b>'}</span></label>`;});document.getElementById('assignBox').innerHTML=html;}
-function toggleStaffProperty(staffId,propId,checked){let s=staffList.find(x=>x.id===staffId); if(!s.allowedProps) s.allowedProps=[];if(checked){ if(!s.allowedProps.includes(propId)) s.allowedProps.push(propId); } else { s.allowedProps=s.allowedProps.filter(id=>id!==propId); }renderAll();}
+function renderAssign(){let sel=document.getElementById('assignStaffSelect'); if(!sel||!sel.value){document.getElementById('assignBox').innerHTML="";return;}let sid=parseInt(sel.value);let s=staffList.find(x=>x.id===sid);if(!s) return;let html=`<p>Select properties for <b>${s.name} (${s.designation||''})</b>:</p>`;if(properties.length===0) html+=`<div class="empty">No properties yet.</div>`;properties.forEach(p=>{let checked=(s.allowedProps||[]).includes(p.id)?'checked':'';html+=`<label class="check-row"><input type="checkbox" ${checked} onchange="toggleStaffProperty(${s.id},${p.id},this.checked)"> <b>${p.title}</b> - ${p.loc} - ${p.category} <span style="margin-left:auto">${checked?'<b style="color:green">ENABLED ✅</b>':'<b style="color:red">DISABLED ❌</b>'}</span></label>`;});document.getElementById('assignBox').innerHTML=html;}
+function toggleStaffProperty(sid,pid,checked){let s=staffList.find(x=>x.id===sid);if(!s.allowedProps) s.allowedProps=[];if(checked){if(!s.allowedProps.includes(pid)) s.allowedProps.push(pid);}else{s.allowedProps=s.allowedProps.filter(id=>id!==pid);}renderAll();}
 function toggleView(id){let s=staffList.find(x=>x.id===id);s.canView=!s.canView;alert(s.name+(s.canView?" is now ALLOWED":" is now BLOCKED"));renderAll();}
-function loginStaff(id){let s=staffList.find(x=>x.id===id);s.online=true;alert("Admin logged in "+s.name);renderAll();}
-function forceLogout(id){let s=staffList.find(x=>x.id===id);s.online=false;alert("Admin logged out "+s.name);renderAll();}
+function loginStaff(id){let s=staffList.find(x=>x.id===id);s.online=true;renderAll();}
+function forceLogout(id){let s=staffList.find(x=>x.id===id);s.online=false;renderAll();}
 function viewAsStaff(id){currentStaffId=id;showPage('staff');}
-function addStaff(){let n=document.getElementById('newStaffName').value.trim(),ph=document.getElementById('newStaffPhone').value.trim(),des=document.getElementById('newStaffDesignation').value.trim(),pw=document.getElementById('newStaffPass').value.trim();if(!n||!ph||!pw) return alert("Enter Staff Name, Phone and Password");if(!des) des="Staff";staffList.push({id:Date.now(),name:n,phone:ph,designation:des,pass:pw,canView:true,online:false,allowedProps:[]});document.getElementById('newStaffName').value="";document.getElementById('newStaffPhone').value="";document.getElementById('newStaffDesignation').value="";document.getElementById('newStaffPass').value="";alert("Staff Added: "+n+" - "+des+" - Now SELECT this staff below and ENABLE properties for them.");renderAll();}
-function editStaff(id){let s=staffList.find(x=>x.id===id);let newName=prompt("Edit Staff Name:",s.name);if(newName===null) return;let newPhone=prompt("Edit Phone:",s.phone);if(newPhone===null) return;let newDes=prompt("Edit Designation (e.g. Caretaker, Agent, Inspector):",s.designation);if(newDes===null) return;let newPass=prompt("Edit Password:",s.pass);if(newPass===null) return;s.name=newName||s.name;s.phone=newPhone||s.phone;s.designation=newDes||s.designation;s.pass=newPass||s.pass;alert("Staff Updated: "+s.name+" - "+s.designation);renderAll();}
-function removeStaff(id){if(!confirm("Remove this staff?"))return;staffList=staffList.filter(s=>s.id!==id);if(currentStaffId===id)currentStaffId=staffList[0]?.id||null;renderAll();}
-function addProperty(){let t=document.getElementById('pTitle').value,pr=document.getElementById('pPrice').value,l=document.getElementById('pLoc').value,im=document.getElementById('pImg').value||"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400",d=document.getElementById('pDesc').value;if(!t||!pr) return alert("Enter Title and Price");properties.unshift({id:Date.now(),title:t,price:pr,loc:l,img:im,desc:d});alert("Property Added! Now ENABLE it for specific staff.");renderAll();}
-function deleteProperty(id){if(!confirm("Admin: Delete this property permanently?"))return;properties=properties.filter(p=>p.id!==id);invoices=invoices.filter(i=>i.propertyId!==id);staffList.forEach(s=>{s.allowedProps=(s.allowedProps||[]).filter(pid=>pid!==id)});renderAll();}
-function addInvoice(){let tenant=document.getElementById('invTenant').value.trim(),prop=document.getElementById('invProperty').value,amt=document.getElementById('invAmount').value,month=document.getElementById('invMonth').value,status=document.getElementById('invStatus').value;if(!tenant||!amt||!month) return alert("Enter Tenant, Amount and Month");let p=properties.find(x=>x.title===prop);invoices.unshift({id:Date.now(),tenant:tenant,property:prop,propertyId:p?p.id:null,amount:Number(amt),month:month,status:status});alert("Invoice Added - ADMIN ONLY");renderAll();}
+function addStaff(){let n=document.getElementById('newStaffName').value.trim(),ph=document.getElementById('newStaffPhone').value.trim(),des=document.getElementById('newStaffDesignation').value.trim(),pw=document.getElementById('newStaffPass').value.trim();if(!n||!ph||!pw) return alert("Enter Staff Name, Phone and Password");if(!des) des="Staff";staffList.push({id:Date.now(),name:n,phone:ph,designation:des,pass:pw,canView:true,online:false,allowedProps:[]});document.getElementById('newStaffName').value="";document.getElementById('newStaffPhone').value="";document.getElementById('newStaffDesignation').value="";document.getElementById('newStaffPass').value="";alert("Staff Added: "+n);renderAll();}
+function editStaff(id){let s=staffList.find(x=>x.id===id);let nn=prompt("Edit Name:",s.name);if(nn===null) return;let ph=prompt("Edit Phone:",s.phone);if(ph===null) return;let ds=prompt("Edit Designation:",s.designation);if(ds===null) return;let pw=prompt("Edit Password:",s.pass);if(pw===null) return;s.name=nn||s.name;s.phone=ph||s.phone;s.designation=ds||s.designation;s.pass=pw||s.pass;renderAll();}
+function removeStaff(id){if(!confirm("Remove this staff?"))return;staffList=staffList.filter(s=>s.id!==id);renderAll();}
+function addProperty(){let t=document.getElementById('pTitle').value.trim(),pr=document.getElementById('pPrice').value,l=document.getElementById('pLoc').value,im=document.getElementById('pImg').value||"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400",d=document.getElementById('pDesc').value;if(!t) return alert("Enter Property Title");properties.unshift({id:Date.now(),title:t,price:pr,loc:l,img:im,desc:d,owner:document.getElementById('pOwner').value,ownerContact:document.getElementById('pOwnerContact').value,category:document.getElementById('pCategory').value,caretaker:document.getElementById('pCaretaker').value,caretakerContact:document.getElementById('pCaretakerContact').value,contractStart:document.getElementById('pContractStart').value,contractEnd:document.getElementById('pContractEnd').value,contractNote:document.getElementById('pContractNote').value,securityAgency:document.getElementById('pSecurityAgency').value,securityOfficer:document.getElementById('pSecurityOfficer').value,securityContact:document.getElementById('pSecurityContact').value,rooms:[...newRooms]});newRooms=[];alert("Property Added with Full Details!");renderAll();}
+function editProperty(id){let p=properties.find(x=>x.id===id);let box=document.getElementById('propEdit-'+id);box.innerHTML=`<div class="edit-box"><b>✏️ Edit Property - Adjust Prices & Details</b><br><label>Title</label><input id="eTitle-${id}" value="${p.title}"><label>Owner</label><input id="eOwner-${id}" value="${p.owner||''}"><label>Owner Contact</label><input id="eOwnerC-${id}" value="${p.ownerContact||''}"><label>Category</label><input id="eCat-${id}" value="${p.category||''}"><label>Location</label><input id="eLoc-${id}" value="${p.loc||''}"><label>General Price</label><input id="ePrice-${id}" value="${p.price||''}"><label>Caretaker</label><input id="eCare-${id}" value="${p.caretaker||''}"><label>Caretaker Contact</label><input id="eCareC-${id}" value="${p.caretakerContact||''}"><label>Contract Start</label><input id="eCS-${id}" type="date" value="${p.contractStart||''}"><label>Contract End</label><input id="eCE-${id}" type="date" value="${p.contractEnd||''}"><label>Security Agency</label><input id="eSecA-${id}" value="${p.securityAgency||''}"><label>Security Officer</label><input id="eSecO-${id}" value="${p.securityOfficer||''}"><label>Security Contact</label><input id="eSecC-${id}" value="${p.securityContact||''}"><div class="flex"><button class="btn btn-green" onclick="saveProperty(${id})">💾 Save Changes</button><button class="btn" style="background:#eee;color:#000" onclick="cancelPropEdit(${id})">Cancel</button></div><div style="margin-top:10px"><b>Rooms - Tick Occupied / Vacant & Edit Price:</b><div id="roomEditList-${id}"></div></div></div>`;let rh="";(p.rooms||[]).forEach((r,idx)=>{rh+=`<div class="room-row"><b>Room ${r.number}</b> - ${r.type}<br>Price: <input id="roomPrice-${id}-${idx}" type="number" value="${r.price}" style="max-width:120px;display:inline-block"> ${r.priceType} | Tenant: <input id="roomTenant-${id}-${idx}" value="${r.tenant||''}" style="max-width:140px;display:inline-block"> Contact: <input id="roomContact-${id}-${idx}" value="${r.contact||''}" style="max-width:140px;display:inline-block"> Stay: <input id="roomStay-${id}-${idx}" value="${r.stay||''}" style="max-width:120px;display:inline-block"><br><label><input type="checkbox" id="roomOcc-${id}-${idx}" ${r.occupied?'checked':''} style="width:auto"> Occupied - Tick if Occupied, Untick if Vacant</label> <button class="btn btn-red btn-small" onclick="deleteRoom(${id},${idx})">Remove Room</button></div>`;});document.getElementById('roomEditList-'+id).innerHTML=rh||"<small>No rooms yet.</small>";}
+function saveProperty(id){let p=properties.find(x=>x.id===id);p.title=document.getElementById('eTitle-'+id).value;p.owner=document.getElementById('eOwner-'+id).value;p.ownerContact=document.getElementById('eOwnerC-'+id).value;p.category=document.getElementById('eCat-'+id).value;p.loc=document.getElementById('eLoc-'+id).value;p.price=document.getElementById('ePrice-'+id).value;p.caretaker=document.getElementById('eCare-'+id).value;p.caretakerContact=document.getElementById('eCareC-'+id).value;p.contractStart=document.getElementById('eCS-'+id).value;p.contractEnd=document.getElementById('eCE-'+id).value;p.securityAgency=document.getElementById('eSecA-'+id).value;p.securityOfficer=document.getElementById('eSecO-'+id).value;p.securityContact=document.getElementById('eSecC-'+id).value;(p.rooms||[]).forEach((r,idx)=>{r.price=Number(document.getElementById('roomPrice-'+id+'-'+idx).value);r.tenant=document.getElementById('roomTenant-'+id+'-'+idx).value;r.contact=document.getElementById('roomContact-'+id+'-'+idx).value;r.stay=document.getElementById('roomStay-'+id+'-'+idx).value;r.occupied=document.getElementById('roomOcc-'+id+'-'+idx).checked;});alert("Property Updated!");renderAll();}
+function cancelPropEdit(id){document.getElementById('propEdit-'+id).innerHTML="";}
+function deleteRoom(pid,idx){if(!confirm("Delete this room?")) return;let p=properties.find(x=>x.id===pid);p.rooms.splice(idx,1);renderAll();editProperty(pid);}
+function addRoomToExisting(pid){let p=properties.find(x=>x.id===pid);let num=prompt("Room Number e.g. A1:");if(!num) return;let type=prompt("Room Type (Single Room, Bedsitter, 1 Bedroom, etc):","Bedsitter");let price=prompt("Price KSh:","15000");let ptype=prompt("Price Type - per month / per night:","per month");let tenant=prompt("Tenant / Client Name (leave blank if vacant):","");let contact=prompt("Tenant / Client Contact:","");let stay=prompt("Length of Stay:","");let occ=confirm("Is this room OCCUPIED? OK = Occupied, Cancel = Vacant");if(!p.rooms) p.rooms=[];p.rooms.push({id:Date.now(),number:num,type:type||"Bedsitter",price:Number(price)||0,priceType:ptype||"per month",tenant:tenant||"",contact:contact||"",stay:stay||"",occupied:occ});alert("Room Added to "+p.title);renderAll();}
+function deleteProperty(id){if(!confirm("Admin: Delete this property permanently?"))return;properties=properties.filter(p=>p.id!==id);renderAll();}
+function addInvoice(){let tenant=document.getElementById('invTenant').value.trim(),prop=document.getElementById('invProperty').value,amt=document.getElementById('invAmount').value,month=document.getElementById('invMonth').value,status=document.getElementById('invStatus').value;if(!tenant||!amt||!month) return alert("Enter Tenant, Amount and Month");invoices.unshift({id:Date.now(),tenant:tenant,property:prop,amount:Number(amt),month:month,status:status});renderAll();}
 function toggleInvoice(id){let inv=invoices.find(x=>x.id===id);inv.status=inv.status==='Paid'?'Unpaid':'Paid';renderAll();}
 function deleteInvoice(id){if(!confirm("Delete this invoice?"))return;invoices=invoices.filter(x=>x.id!==id);renderAll();}
-function addReportAdmin(){let prop=document.getElementById('repPropertyAdmin').value,unit=document.getElementById('repUnit').value.trim(),date=document.getElementById('repDateAdmin').value||new Date().toISOString().slice(0,10),insp=document.getElementById('repInspectorAdmin').value.trim()||"Admin",type=document.getElementById('repTypeAdmin').value;let notes="";let score=0;let count=0;EXCEL_INSPECTION_ITEMS.forEach((r,i)=>{let c=document.getElementById('newCond'+i)?.value||"Good";let n=document.getElementById('newNote'+i)?.value||"";let s=c==="Good"?1:c==="Fair"?0.5:0;if(c!=="N/A"){score+=s;count++;}notes+=r[0]+": "+c+" - "+n+"; ";});extraItems.forEach(e=>{let s=e.cond==="Good"?1:e.cond==="Fair"?0.5:0;if(e.cond!=="N/A"){score+=s;count++;}notes+="EXTRA: "+e.name+": "+e.cond+" - "+e.note+"; ";});let avg=count? (score/count).toFixed(4):0;if(editingReportId){let r=reports.find(x=>x.id===editingReportId);if(r){r.property=prop;r.unit=unit;r.date=date;r.inspector=insp;r.type=type;r.condition="Score "+avg;r.notes=notes;alert("Report Updated - Score: "+avg);}editingReportId=null;}else{reports.unshift({id:Date.now(),property:prop,unit:unit,date:date,condition:"Score "+avg,inspector:insp,type:type,notes:notes,staffId:0});alert("Inspection Report Added - Score: "+avg);}extraItems=[];renderAll();}
-function editReport(id){let r=reports.find(x=>x.id===id);if(!r) return;let box=document.getElementById('editBox-'+id);box.innerHTML=`<div class="edit-box"><b>✏️ EDIT THIS REPORT</b><br><label>Property:</label><input id="editProp-${id}" value="${r.property}"><label>Unit ID:</label><input id="editUnit-${id}" value="${r.unit||''}"><label>Date:</label><input id="editDate-${id}" type="date" value="${r.date}"><label>Inspector:</label><input id="editInspector-${id}" value="${r.inspector}"><label>Condition / Score:</label><input id="editCond-${id}" value="${r.condition}"><label>Notes / Details:</label><textarea id="editNotes-${id}">${r.notes}</textarea><div class="flex"><button class="btn btn-green" onclick="saveEditedReport(${id})">💾 Save Changes</button><button class="btn" onclick="cancelEditReport(${id})" style="background:#eee;color:#000">Cancel</button></div></div>`;}
+function addReportAdmin(){let prop=document.getElementById('repPropertyAdmin').value,unit=document.getElementById('repUnit').value.trim(),date=document.getElementById('repDateAdmin').value||new Date().toISOString().slice(0,10),insp=document.getElementById('repInspectorAdmin').value.trim()||"Admin",type=document.getElementById('repTypeAdmin').value;let notes="";let score=0;let count=0;EXCEL_INSPECTION_ITEMS.forEach((r,i)=>{let c=document.getElementById('newCond'+i)?.value||"Good";let n=document.getElementById('newNote'+i)?.value||"";let s=c==="Good"?1:c==="Fair"?0.5:0;if(c!=="N/A"){score+=s;count++;}notes+=r[0]+": "+c+" - "+n+"; ";});extraItems.forEach(e=>{let s=e.cond==="Good"?1:e.cond==="Fair"?0.5:0;if(e.cond!=="N/A"){score+=s;count++;}notes+="EXTRA: "+e.name+": "+e.cond+" - "+e.note+"; ";});let avg=count?(score/count).toFixed(4):0;reports.unshift({id:Date.now(),property:prop,unit:unit,date:date,condition:"Score "+avg,inspector:insp,type:type,notes:notes,staffId:0});extraItems=[];alert("Inspection Report Added - Score: "+avg);renderAll();}
+function editReport(id){let r=reports.find(x=>x.id===id);let box=document.getElementById('editBox-'+id);box.innerHTML=`<div class="edit-box"><b>✏️ EDIT THIS REPORT</b><br><label>Property:</label><input id="editProp-${id}" value="${r.property}"><label>Unit ID:</label><input id="editUnit-${id}" value="${r.unit||''}"><label>Date:</label><input id="editDate-${id}" type="date" value="${r.date}"><label>Inspector:</label><input id="editInspector-${id}" value="${r.inspector}"><label>Condition:</label><input id="editCond-${id}" value="${r.condition}"><label>Notes:</label><textarea id="editNotes-${id}">${r.notes}</textarea><div class="flex"><button class="btn btn-green" onclick="saveEditedReport(${id})">💾 Save Changes</button><button class="btn" style="background:#eee;color:#000" onclick="cancelEditReport(${id})">Cancel</button></div></div>`;}
 function saveEditedReport(id){let r=reports.find(x=>x.id===id);r.property=document.getElementById('editProp-'+id).value;r.unit=document.getElementById('editUnit-'+id).value;r.date=document.getElementById('editDate-'+id).value;r.inspector=document.getElementById('editInspector-'+id).value;r.condition=document.getElementById('editCond-'+id).value;r.notes=document.getElementById('editNotes-'+id).value;alert("Report Updated!");renderAll();}
 function cancelEditReport(id){document.getElementById('editBox-'+id).innerHTML="";}
-function addReportStaff(){let cur=staffList.find(s=>s.id===currentStaffId);if(!cur) return alert("Login as staff first");let prop=document.getElementById('repPropertyStaff').value,unit=document.getElementById('repUnitStaff').value.trim(),date=document.getElementById('repDateStaff').value||new Date().toISOString().slice(0,10),cond=document.getElementById('repConditionStaff').value,notes=document.getElementById('repNotesStaff').value.trim();if(!prop||!notes) return alert("Select property and write inspection notes");reports.unshift({id:Date.now(),property:prop,unit:unit,date:date,condition:cond,inspector:cur.name,type:"Routine",notes:notes,staffId:cur.id});document.getElementById('repNotesStaff').value="";alert("Inspection Report Submitted to Admin");renderAll();}
+function addReportStaff(){let cur=staffList.find(s=>s.id===currentStaffId);if(!cur) return alert("Login as staff first");let prop=document.getElementById('repPropertyStaff').value,unit=document.getElementById('repUnitStaff').value.trim(),date=document.getElementById('repDateStaff').value||new Date().toISOString().slice(0,10),cond=document.getElementById('repConditionStaff').value,notes=document.getElementById('repNotesStaff').value.trim();if(!prop||!notes) return alert("Select property and write notes");reports.unshift({id:Date.now(),property:prop,unit:unit,date:date,condition:cond,inspector:cur.name,type:"Routine",notes:notes,staffId:cur.id});document.getElementById('repNotesStaff').value="";alert("Inspection Report Submitted to Admin");renderAll();}
 function deleteReport(id){if(!confirm("Delete this report?"))return;reports=reports.filter(r=>r.id!==id);renderAll();}
 renderAll();
 </script>
